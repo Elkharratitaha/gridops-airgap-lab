@@ -1,0 +1,50 @@
+services:
+  gitea:
+    image: gitea/gitea:1.22
+    container_name: gitea
+    environment:
+      - USER_UID=1000
+      - USER_GID=1000
+    restart: unless-stopped
+    networks:
+      - devsecops-net
+    volumes:
+      - gitea_data:/data
+    ports:
+      - "3000:3000"
+      - "2222:22"
+
+  nexus:
+    image: sonatype/nexus3:3.72.0
+    container_name: nexus
+    restart: unless-stopped
+    networks:
+      - devsecops-net
+    volumes:
+      - nexus_data:/nexus-data
+    ports:
+      - "8081:8081"   # Interface Web Nexus
+      - "8082:8082"   # Notre Docker Registry privé
+
+  jenkins:
+    image: jenkins/jenkins:lts-jdk17
+    container_name: jenkins
+    user: root
+    restart: unless-stopped
+    networks:
+      - devsecops-net
+    volumes:
+      - jenkins_data:/var/jenkins_home
+      - /var/run/docker.sock:/var/run/docker.sock
+    ports:
+      - "8080:8080"
+      - "50000:50000"
+
+networks:
+  devsecops-net:
+    driver: bridge
+
+volumes:
+  gitea_data:
+  nexus_data:
+  jenkins_data:
