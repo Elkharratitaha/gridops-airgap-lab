@@ -2,7 +2,7 @@ pipeline {
     agent any
 
     environment {
-        NEXUS_DOCKER_URL = 'nexus:8082'
+        NEXUS_DOCKER_URL = 'localhost:8082'
         NEXUS_HELM_URL   = 'http://nexus:8081/repository/helm-hosted/'
         IMAGE_NAME       = 'gridops-service'
         IMAGE_TAG        = "1.0.${env.BUILD_NUMBER}"
