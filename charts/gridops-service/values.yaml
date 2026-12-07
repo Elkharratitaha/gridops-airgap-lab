@@ -1,0 +1,26 @@
+replicaCount: 2
+
+image:
+  repository: localhost:8082/gridops-service
+  tag: "latest"
+  pullPolicy: IfNotPresent
+
+imagePullSecrets:
+  - name: nexus-registry-secret
+
+env:
+  name: "test"
+  appVersion: "1.0.0"
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 8000
+
+resources:
+  requests:
+    cpu: "100m"
+    memory: "128Mi"
+  limits:
+    cpu: "250m"
+    memory: "256Mi"
