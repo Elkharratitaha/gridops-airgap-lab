@@ -1,0 +1,9 @@
+replicaCount: 1
+
+image:
+  repository: nexus:8082/gridops-service
+  tag: "1.0.2"
+
+env:
+  name: "test"
+  appVersion: "1.0.2"
