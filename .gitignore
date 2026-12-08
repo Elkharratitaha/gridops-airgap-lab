@@ -1,0 +1,4 @@
+offline-bundle/
+__pycache__/
+*.pyc
+.pytest_cache/
