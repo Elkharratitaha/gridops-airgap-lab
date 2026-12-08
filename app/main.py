@@ -17,7 +17,7 @@ def grid_status():
     return {
         "grid_node": "Massy-Substation-01",
         "frequency_hz": 50.01,
-        "load_mw": 420.5,
+        "load_mw": 450,
         "status": "NOMINAL",
         "version": APP_VERSION,
     }
